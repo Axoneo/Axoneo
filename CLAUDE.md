@@ -73,7 +73,8 @@ Claude has no Cloudflare credentials — do steps 2–3 in the dashboard.
 Never commit secrets, API tokens, or the Cloudflare account ID.
 
 ## Git
-- Branch per task. No push to a deploy branch unless explicitly told.
+- Work directly on `main` and push it (owner's call, 2026-12-06) — a push
+  to `main` deploys to axoneo.dev + axoneo.net, so build clean first.
 
 ## Language
 - Code, comments, commit messages, filenames: **English**.

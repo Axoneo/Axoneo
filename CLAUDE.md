@@ -45,6 +45,7 @@ axoneo/
 ├── public/og.png           1200×630 social preview (DOME wordmark)
 ├── public/cv.pdf           copy of cv/cv.pdf, served at axoneo.dev/cv.pdf
 ├── cv/cv.tex               LaTeX one-pager (org overview), same style as CV
+├── cv/logo.pdf             avatar glyphs for the CV header (from public/logo)
 ├── cv/cv.pdf, cv/cv.png    compiled PDF + trimmed PNG preview
 ├── astro.config.mjs        site: https://axoneo.dev
 └── wrangler.jsonc          name: "axoneo", assets ./dist
@@ -81,10 +82,10 @@ Never commit secrets, API tokens, or the Cloudflare account ID.
 ## Status (as of 2026-12-06)
 - DONE: site (`src/pages/index.astro`) + CV (`cv/cv.tex`) drafted, public-only,
   built clean. snowflake-id ×3 listed. Pushed to `Axoneo/Axoneo` (main).
+- DONE: logo (Figma) on site + CV, accent switched to logo green.
 - DONE: `Axoneo/.github` profile README replaced with the CV preview
   (image from this repo's `cv/cv.png`, links to axoneo.dev/cv.pdf).
 - PENDING / ask the owner:
   - Cloudflare: connect `Axoneo/Axoneo` in the dashboard (Workers Builds);
     first deploy binds `axoneo.dev` + `axoneo.net`.
   - Team/members section — empty (not public on GitHub). Add names/roles if wanted.
-  - CV (`cv/cv.tex`) still uses the old slate accent and no logo.

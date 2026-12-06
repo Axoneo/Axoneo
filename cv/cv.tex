@@ -9,11 +9,12 @@
 \usepackage{titlesec}
 \usepackage{enumitem}
 \usepackage{xcolor}
+\usepackage{graphicx}
 \usepackage[hidelinks]{hyperref}
 
 \definecolor{ink}{HTML}{1A1B1D}
 \definecolor{muted}{HTML}{6C6F73}
-\definecolor{accent}{HTML}{315B86}
+\definecolor{accent}{HTML}{1A7F37} % logo green
 \definecolor{rule}{HTML}{B6B6AE}
 \definecolor{ok}{HTML}{2FA35C}
 
@@ -29,12 +30,18 @@
 \color{ink}
 
 % ---------- Header ----------
+% logo.pdf: AXO/NEO avatar glyphs (from public/logo/axoneo-avatar.svg).
+\begin{minipage}[c]{0.78\textwidth}
 {\fontsize{26}{30}\selectfont\bfseries Axoneo}\\[3pt]
 {\color{muted}Developer group \,\textbullet\, Open-source libraries for distributed systems}\\[5pt]
 {\small
 \href{https://github.com/Axoneo}{github.com/Axoneo} \ \textbullet\ \
 \href{https://axoneo.dev}{axoneo.dev} \ \textbullet\ \
 Est.\ 2025}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.2\textwidth}\raggedleft
+\includegraphics[height=1.55cm]{logo.pdf}
+\end{minipage}
 
 % ---------- Overview ----------
 \section{Overview}

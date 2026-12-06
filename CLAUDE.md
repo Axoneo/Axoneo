@@ -82,10 +82,12 @@ Never commit secrets, API tokens, or the Cloudflare account ID.
 ## Status (as of 2026-12-06)
 - DONE: site (`src/pages/index.astro`) + CV (`cv/cv.tex`) drafted, public-only,
   built clean. snowflake-id ×3 listed. Pushed to `Axoneo/Axoneo` (main).
+- DONE: Cloudflare Workers Builds (account "Axoneo") deploys `main` on push to
+  axoneo.dev + axoneo.net; other branches get preview builds. If pushes stop
+  triggering builds, check the GitHub app's repo access + the dashboard's
+  "disconnected from your Git account" banner.
 - DONE: logo (Figma) on site + CV, accent switched to logo green.
 - DONE: `Axoneo/.github` profile README replaced with the CV preview
   (image from this repo's `cv/cv.png`, links to axoneo.dev/cv.pdf).
 - PENDING / ask the owner:
-  - Cloudflare: connect `Axoneo/Axoneo` in the dashboard (Workers Builds);
-    first deploy binds `axoneo.dev` + `axoneo.net`.
   - Team/members section — empty (not public on GitHub). Add names/roles if wanted.

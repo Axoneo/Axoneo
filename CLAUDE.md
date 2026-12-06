@@ -22,21 +22,30 @@ whether something is public, ask — never guess.
 
 ## Design direction
 Mirror the zinu.kim design system exactly (one family, two sites):
-- Palette: porcelain ground `#F5F5F2`, ink `#1A1B1D`, one slate accent
-  `#315B86` (dark mode `#89B2D6`). Light + dark via `prefers-color-scheme`.
+- Palette: porcelain ground `#F5F5F2`, ink `#1A1B1D`, one green accent
+  `#1A7F37` (dark mode `#3FB950`) — taken from the Axoneo logo, so this is
+  the one deliberate difference from zinu.kim. Light + dark via
+  `prefers-color-scheme`.
 - Type: Newsreader (name/display) + Inter + Noto Sans KR (body). Line < 80ch.
 - Layout: single column, max-width 720px, "spec-sheet" sections — a label in
   the left margin, a thin rule and air between each. No masonry, no galleries.
 - Motion: one orchestrated rise on load only. No per-card hover-everywhere.
-- Hero uses an "A" monogram tile in place of a photo (it's an org, no portrait).
+- Logo: from the owner's Figma file "AXONEO Logo — Drafts v0.1" (picks:
+  `pick/avatar/light`, `pick/github/dome/light`, exported as SVG to
+  `public/logo/`). Hero tile = AXO/NEO avatar glyphs inlined (ink = `--fg`,
+  leaf = `--accent`); footer = DOME wordmark; favicon = avatar with its own
+  light/dark colours; `public/og.png` = DOME wordmark on porcelain.
 
 ## Structure
 ```
 axoneo/
 ├── src/pages/index.astro   single standalone page (inline <style>)
-├── public/favicon.svg      "A" monogram, accent background
+├── public/favicon.svg      AXO/NEO avatar (light/dark aware)
+├── public/logo/            Figma SVG exports (avatar, DOME wordmark)
+├── public/og.png           1200×630 social preview (DOME wordmark)
 ├── public/cv.pdf           copy of cv/cv.pdf, served at axoneo.dev/cv.pdf
 ├── cv/cv.tex               LaTeX one-pager (org overview), same style as CV
+├── cv/logo.pdf             avatar glyphs for the CV header (from public/logo)
 ├── cv/cv.pdf, cv/cv.png    compiled PDF + trimmed PNG preview
 ├── astro.config.mjs        site: https://axoneo.dev
 └── wrangler.jsonc          name: "axoneo", assets ./dist
@@ -73,10 +82,10 @@ Never commit secrets, API tokens, or the Cloudflare account ID.
 ## Status (as of 2026-12-06)
 - DONE: site (`src/pages/index.astro`) + CV (`cv/cv.tex`) drafted, public-only,
   built clean. snowflake-id ×3 listed. Pushed to `Axoneo/Axoneo` (main).
+- DONE: logo (Figma) on site + CV, accent switched to logo green.
 - DONE: `Axoneo/.github` profile README replaced with the CV preview
   (image from this repo's `cv/cv.png`, links to axoneo.dev/cv.pdf).
 - PENDING / ask the owner:
   - Cloudflare: connect `Axoneo/Axoneo` in the dashboard (Workers Builds);
     first deploy binds `axoneo.dev` + `axoneo.net`.
   - Team/members section — empty (not public on GitHub). Add names/roles if wanted.
-  - Accent colour is shared with zinu.kim; change if Axoneo wants its own.

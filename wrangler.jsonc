@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "axoneo",
+  "compatibility_date": "2024-11-01",
+  // Static-assets-only Worker: serves the built Astro output in ./dist.
+  // Build step (`npm run build`) produces dist; `wrangler deploy` uploads it.
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  },
+  // Both zones live on the owner's Cloudflare account; each deploy binds them.
+  "routes": [
+    { "pattern": "axoneo.dev", "custom_domain": true },
+    { "pattern": "axoneo.net", "custom_domain": true }
+  ]
+}

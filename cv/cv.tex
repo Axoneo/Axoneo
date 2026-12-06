@@ -1,0 +1,68 @@
+% Axoneo — organization CV / one-pager
+% Compiles with pdflatex (TeX Live / MacTeX / Overleaf). Build: latexmk -pdf cv.tex
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1.4cm]{geometry}
+\usepackage{helvet}\renewcommand{\familydefault}{\sfdefault}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{ink}{HTML}{1A1B1D}
+\definecolor{muted}{HTML}{6C6F73}
+\definecolor{accent}{HTML}{315B86}
+\definecolor{rule}{HTML}{B6B6AE}
+\definecolor{ok}{HTML}{2FA35C}
+
+\hypersetup{colorlinks=true, urlcolor=accent}
+\setlength{\parindent}{0pt}
+\pagestyle{empty}
+
+% --- section style: bold label with a thin rule ---
+\titleformat{\section}{\large\bfseries\color{ink}}{}{0pt}{}[\vspace{1pt}{\color{rule}\titlerule[0.8pt]}]
+\titlespacing*{\section}{0pt}{14pt}{7pt}
+
+\begin{document}
+\color{ink}
+
+% ---------- Header ----------
+{\fontsize{26}{30}\selectfont\bfseries Axoneo}\\[3pt]
+{\color{muted}Developer group \,\textbullet\, Open-source libraries for distributed systems}\\[5pt]
+{\small
+\href{https://github.com/Axoneo}{github.com/Axoneo} \ \textbullet\ \
+\href{https://axoneo.dev}{axoneo.dev} \ \textbullet\ \
+Est.\ 2025}
+
+% ---------- Overview ----------
+\section{Overview}
+Axoneo is a developer group that builds and maintains open-source libraries for
+distributed systems, released across multiple language ecosystems for other
+developers to adopt directly.
+
+% ---------- Projects ----------
+\section{Projects}
+\textbf{snowflake-id} — Distributed unique ID generators based on the Snowflake algorithm, with a dedicated library for each ecosystem.\hfill{\color{muted}Open source}
+\begin{itemize}[leftmargin=1.1em,itemsep=1pt,topsep=4pt]
+  \item \textbf{\href{https://github.com/Axoneo/snowflake-id-rs}{snowflake-id-rs}} — Rust implementation.
+  \item \textbf{\href{https://www.npmjs.com/package/snowflake-id-node}{snowflake-id-node}} — Node.js / TypeScript, published on npm.
+  \item \textbf{\href{https://github.com/Axoneo/snowflake-id-go}{snowflake-id-go}} — Go implementation.
+\end{itemize}
+
+% ---------- Stack ----------
+\section{Stack}
+\begin{itemize}[leftmargin=1.1em,itemsep=2pt,topsep=4pt]
+  \item \textbf{Languages:} Rust, Go, TypeScript
+  \item \textbf{Focus:} distributed systems, open-source libraries
+\end{itemize}
+
+% ---------- Links ----------
+\section{Links}
+\begin{itemize}[leftmargin=1.1em,itemsep=2pt,topsep=4pt]
+  \item \textbf{GitHub:} \href{https://github.com/Axoneo}{github.com/Axoneo}
+  \item \textbf{Web:} \href{https://axoneo.dev}{axoneo.dev} \,\textbullet\, \href{https://axoneo.net}{axoneo.net}
+\end{itemize}
+
+\end{document}

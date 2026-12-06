@@ -1,0 +1,175 @@
+---
+// axoneo.dev — organization site (clean, angular, spec-sheet sections).
+// Mirrors the zinu.kim design system. Public information only.
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Axoneo</title>
+  <meta name="description" content="Axoneo — a developer group building open-source libraries for distributed systems." />
+  <meta property="og:title" content="Axoneo" />
+  <meta property="og:description" content="Developer group — open-source libraries for distributed systems." />
+  <meta property="og:type" content="website" />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500&display=swap" />
+  <style is:global>
+    /* Clean, angular, professional: porcelain ground, ink text, one quiet slate accent.
+       Sections read like a spec sheet — label in the left margin, a rule and air between each. */
+    :root{
+      --bg:#F5F5F2; --fg:#1A1B1D; --muted:#6C6F73; --line:#D9D9D3; --line-strong:#B6B6AE; --accent:#315B86; --ok:#2FA35C;
+      --serif:'Newsreader',Georgia,'Times New Roman',serif;
+      --sans:'Inter','Noto Sans KR',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Segoe UI',system-ui,sans-serif;
+      --mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+    }
+    @media (prefers-color-scheme:dark){
+      :root:not([data-theme="light"]){ --bg:#141517; --fg:#ECECEA; --muted:#9A9DA2; --line:#2B2C2F; --line-strong:#43454A; --accent:#89B2D6; --ok:#54BE7B; color-scheme:dark; }
+    }
+    :root[data-theme="dark"]{ --bg:#141517; --fg:#ECECEA; --muted:#9A9DA2; --line:#2B2C2F; --line-strong:#43454A; --accent:#89B2D6; --ok:#54BE7B; color-scheme:dark; }
+
+    *{box-sizing:border-box;}
+    body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);
+      font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;letter-spacing:-0.004em;}
+    a{color:inherit;}
+    ::selection{background:color-mix(in srgb,var(--accent) 22%,transparent);}
+    :focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+
+    .page{max-width:720px;margin:0 auto;padding:clamp(48px,9vw,96px) max(24px,env(safe-area-inset-left,0px));}
+
+    .hero{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;}
+    .mark{width:120px;aspect-ratio:1;display:grid;place-items:center;border:1px solid var(--line-strong);
+      font-family:var(--serif);font-weight:500;font-size:4rem;line-height:1;color:var(--accent);}
+    .intro h1{margin:0;font-family:var(--serif);font-weight:500;font-size:clamp(2rem,6vw,2.7rem);
+      line-height:1.05;letter-spacing:-0.015em;}
+    .intro .role{margin:.5rem 0 0;font-size:1.02rem;font-weight:500;}
+    .intro .sub{margin:.1rem 0 0;color:var(--muted);font-size:.95rem;}
+    .handle{display:inline-flex;align-items:center;gap:7px;margin:.75rem 0 0;padding:4px 10px;
+      border:1px solid var(--line-strong);border-radius:3px;width:max-content;
+      font-family:var(--mono);font-size:.78rem;color:var(--muted);text-decoration:none;
+      transition:border-color .15s,color .15s;}
+    .handle:hover{border-color:var(--accent);color:var(--fg);}
+    .handle b{font-weight:500;color:var(--fg);}
+    .contact{margin:.85rem 0 0;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.9rem;}
+    .contact a{color:var(--accent);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .15s;}
+    .contact a:hover{border-color:var(--accent);}
+    .contact .sep{color:var(--line-strong);}
+
+    .lede{margin:32px 0 0;font-size:1.06rem;line-height:1.6;max-width:62ch;}
+
+    .section{display:grid;grid-template-columns:116px 1fr;gap:0 34px;padding-top:30px;border-top:1px solid var(--line-strong);}
+    .section:first-of-type{margin-top:52px;}
+    .label{margin:0;font-size:.7rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);padding-top:3px;}
+    .body{min-width:0;padding-bottom:30px;}
+
+    .row{display:grid;grid-template-columns:1fr auto;gap:2px 20px;align-items:baseline;padding:11px 0;}
+    .row + .row{border-top:1px solid var(--line);}
+    .row:first-child{padding-top:0;}
+    .main{min-width:0;}
+    .t{font-weight:600;}
+    .t a{text-decoration:none;border-bottom:1px solid transparent;transition:border-color .15s;}
+    .t a:hover{border-bottom-color:currentColor;}
+    .d{color:var(--muted);font-size:.92rem;margin-top:3px;line-height:1.5;}
+    .d b{color:var(--fg);font-weight:600;}
+    .meta{color:var(--muted);font-size:.82rem;white-space:nowrap;font-variant-numeric:tabular-nums;}
+    .tags{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;}
+    .tags span{font-size:.74rem;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 8px;}
+    .skills p{margin:0 0 8px;}
+    .skills b{font-weight:600;}
+    .orgs a{color:var(--accent);text-decoration:none;border-bottom:1px solid transparent;}
+    .orgs a:hover{border-color:var(--accent);}
+
+    footer{padding-top:24px;border-top:1px solid var(--line-strong);color:var(--muted);font-size:.82rem;}
+
+    @media (prefers-reduced-motion:no-preference){
+      .page>*{opacity:0;transform:translateY(6px);animation:rise .55s cubic-bezier(.2,.65,.3,1) forwards;}
+      .page>.lede{animation-delay:.05s;}
+      .page>.section:nth-of-type(1){animation-delay:.09s;}
+      .page>.section:nth-of-type(2){animation-delay:.13s;}
+      .page>.section:nth-of-type(3){animation-delay:.17s;}
+      @keyframes rise{to{opacity:1;transform:none;}}
+    }
+    @media (max-width:640px){
+      .hero{grid-template-columns:1fr;gap:18px;}
+      .mark{width:104px;}
+      .section{grid-template-columns:1fr;gap:12px;padding-top:24px;}
+      .label{padding-top:0;}
+      .body{padding-bottom:24px;}
+      .row{grid-template-columns:1fr;}
+      .meta{margin-top:4px;}
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <div class="mark" aria-hidden="true">A</div>
+      <div class="intro">
+        <h1>Axoneo</h1>
+        <p class="role">Developer group</p>
+        <p class="sub">Open-source libraries for distributed systems</p>
+        <a class="handle" href="https://github.com/Axoneo" target="_blank" rel="noopener noreferrer"><b>Axoneo</b>&nbsp;on GitHub</a>
+        <p class="contact">
+          <a href="https://github.com/Axoneo" target="_blank" rel="noopener noreferrer">GitHub</a><span class="sep">·</span>
+          <a href="/cv.pdf" target="_blank" rel="noopener noreferrer">Overview (PDF)</a>
+        </p>
+      </div>
+    </header>
+
+    <p class="lede">Axoneo is a developer group that builds and maintains open-source libraries for distributed systems, released across language ecosystems for other developers to adopt directly.</p>
+
+    <section class="section">
+      <p class="label">Projects</p>
+      <div class="body">
+        <div class="row">
+          <div class="main">
+            <div class="t"><a href="https://github.com/Axoneo/snowflake-id-rs" target="_blank" rel="noopener noreferrer">snowflake-id-rs</a></div>
+            <div class="d">Distributed unique ID generator based on the Snowflake algorithm — Rust implementation.</div>
+            <div class="tags"><span>Rust</span></div>
+          </div>
+          <div class="meta">Open source</div>
+        </div>
+        <div class="row">
+          <div class="main">
+            <div class="t"><a href="https://www.npmjs.com/package/snowflake-id-node" target="_blank" rel="noopener noreferrer">snowflake-id-node</a></div>
+            <div class="d">Snowflake ID generator for Node.js, written in TypeScript and published on npm.</div>
+            <div class="tags"><span>Node.js</span><span>TypeScript</span></div>
+          </div>
+          <div class="meta">Open source</div>
+        </div>
+        <div class="row">
+          <div class="main">
+            <div class="t"><a href="https://github.com/Axoneo/snowflake-id-go" target="_blank" rel="noopener noreferrer">snowflake-id-go</a></div>
+            <div class="d">Snowflake ID generator for Go.</div>
+            <div class="tags"><span>Go</span></div>
+          </div>
+          <div class="meta">Open source</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section skills">
+      <p class="label">Stack</p>
+      <div class="body">
+        <p><b>Languages</b> &nbsp;Rust, Go, TypeScript</p>
+        <p><b>Focus</b> &nbsp;Distributed systems, open-source libraries</p>
+      </div>
+    </section>
+
+    <section class="section orgs">
+      <p class="label">Contact</p>
+      <div class="body">
+        <div class="row">
+          <div class="main"><div class="t" style="font-weight:500"><a href="https://github.com/Axoneo" target="_blank" rel="noopener noreferrer">github.com/Axoneo</a></div></div>
+          <div class="meta"><a href="/cv.pdf" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:none">Overview (PDF)</a></div>
+        </div>
+      </div>
+    </section>
+
+    <footer>© 2026 Axoneo</footer>
+  </main>
+</body>
+</html>

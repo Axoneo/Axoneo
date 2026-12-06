@@ -32,8 +32,9 @@ Mirror the zinu.kim design system exactly (one family, two sites):
 - Motion: one orchestrated rise on load only. No per-card hover-everywhere.
 - Logo: from the owner's Figma file "AXONEO Logo — Drafts v0.1" (picks:
   `pick/avatar/light`, `pick/github/dome/light`, exported as SVG to
-  `public/logo/`). Hero title = DOME wordmark inlined as the `<h1>` (ink =
-  `--fg`, leaf = `--accent`), description below it, no border/tile; footer =
+  `public/logo/`). Hero = DOME wordmark inlined (decorative; ink = `--fg`,
+  leaf = `--accent`), then `<h1>Axoneo</h1>` in Newsreader, then the
+  description — no border/tile; footer =
   small AXO/NEO avatar glyphs; favicon = avatar with its own light/dark
   colours; `public/og.png` = DOME wordmark on porcelain.
 
